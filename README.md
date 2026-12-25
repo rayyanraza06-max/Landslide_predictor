@@ -58,9 +58,9 @@ NOTE: I TESTED SEVERAL ADDITIONAL FEATURES — soil texture (OpenLandMap 250 m),
 - Study area limited: Model was trained on data from India and Japan only. Performance in other regions is untested.
 - **Strict ring-negative ceiling:** with 100–1000 m ring negatives and 30 m terrain features, AUC plateaus at ~0.81 (5-fold CV). Hazard recall is ~0.62 at threshold 0.50 — the model misses ~38% of landslides. It is suitable for screening / prioritisation, not early warning.
 - **Static susceptibility, not forecast:** rainfall was tested and rejected as a feature, so the map does not respond to current weather. Live GPM rainfall is not used by the model.
-- **Class balance ~45/55** (hazard/safe) — report balanced accuracy and per-class recall alongside plain accuracy.
+- **Class balance ~45/55** (hazard/safe) — reports balanced accuracy and per-class recall alongside plain accuracy.
 - **Earlier accuracy (~91%) was inflated** by random bounding-box negatives and a random (non-spatial) split. The current numbers use 0.5° spatial blocks (GroupKFold) and hard ring negatives.
 - **Threshold choice matters:** at threshold 0.50 (accuracy 0.781, hazard recall 0.623 on CV); at 0.55–0.60 accuracy ~0.80 but hazard recall drops to ~0.53–0.55.
 
 ## PLANNED FIX
-- Spatial evaluation is now implemented: 5-fold GroupKFold and a held-out GroupShuffleSplit with 0.5° grid blocks. Further work: test 0.1° and 0.25° blocks for sensitivity; add a sensitivity row with a wider ring (200–2000 m, expected AUC ~0.85) to the writeup; combine the static susceptibility layer with a separate live rainfall trigger rule.
+- Spatial evaluation is now implemented: 5-fold GroupKFold and a held-out GroupShuffleSplit with 0.5° grid blocks. Further work: test 0.1° and 0.25° blocks for sensitivity; add a sensitivity row with a wider ring (200–2000 m, expected AUC ~0.85) ; combine the static susceptibility layer with a separate live rainfall trigger rule.
